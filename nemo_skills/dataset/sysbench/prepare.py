@@ -44,20 +44,25 @@ def run_preparation():
 
     print(f"Preparing {len(raw_entries)} SysBench dialogues")
 
-    with open(output_file, "wt", encoding="utf-8") as fout:
-        for entry in raw_entries:
-            # Keep the full dialogue structure
-            # The evaluator will generate each assistant turn and judge it
-            prepared_entry = {
-                "system_id": entry.get("system_id"),
-                "domain": entry.get("领域"),
-                "scene": entry.get("场景"),
-                "system_prompt": entry.get("system_prompt"),
-                "messages": entry.get("messages", []),  # Full conversation template
-                "prompt_infos": entry.get("prompt_infos", {}),  # Criteria for each user prompt
-                "rounds_related": entry.get("rounds_related"),
+    prepared_entries = []
+    for entry in raw_entries:
+        # Keep the full dialogue structure
+        # The evaluator will generate each assistant turn and judge it
+        prepared_entries.append(
+            {
+                "system_id": entry["system_id"],
+                "domain": entry["领域"],
+                "scene": entry["场景"],
+                "system_prompt": entry["system_prompt"],
+                "messages": entry["messages"],  # Full conversation template
+                "prompt_infos": entry["prompt_infos"],  # Criteria for each user prompt
+                "rounds_related": entry["rounds_related"],
                 "split": "test",
             }
+        )
+
+    with open(output_file, "wt", encoding="utf-8") as fout:
+        for prepared_entry in prepared_entries:
             fout.write(json.dumps(prepared_entry, ensure_ascii=False) + "\n")
     print(f"Saved prepared SysBench data to {output_file}")
 

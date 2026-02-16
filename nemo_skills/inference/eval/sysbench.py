@@ -51,7 +51,8 @@ class SysBenchGenerationConfig(GenerationTaskConfig):
             raise ValueError(f"prompt_format must be 'openai' for SysBench, got '{self.prompt_format}'")
 
         if self.prompt_format == "openai":
-            assert self.prompt_config is None, "prompt_config is not supported for prompt_format == 'openai'"
+            if self.prompt_config is not None:
+                raise ValueError("prompt_config is not supported for prompt_format == 'openai'")
 
     def _get_disallowed_params(self):
         """Returns a list of parameters with their default values to check that they are not changed from the defaults"""
@@ -188,8 +189,7 @@ class SysBenchGenerationTask(GenerationTask):
             # Client-side response
             content = output["generation"]
         else:
-            LOG.error("Unexpected output format from generation")
-            return None
+            raise RuntimeError(f"Unexpected output format from generation. Keys: {list(output.keys())}")
         
         return_dict["content"] = content
         return return_dict

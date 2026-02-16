@@ -175,8 +175,7 @@ class SysBenchMetrics(BaseMetrics):
 
         return correctness_dict
 
-    @classmethod
-    def get_incorrect_sample(cls, prediction: dict) -> dict:
+    def get_incorrect_sample(self, prediction: dict) -> dict:
         """Return a prediction that evaluates as incorrect."""
         prediction = prediction.copy()
         prediction["judgement"] = "INCORRECT"
@@ -248,7 +247,6 @@ class SysBenchMetrics(BaseMetrics):
         constraint_total = defaultdict(int)
         
         for pred in self.all_predictions:
-            is_correct = pred.get("_is_correct", False)
             prompt_infos = pred["prompt_infos"]
             current_user_content = pred["current_user_content"]
             
